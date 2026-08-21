@@ -1,0 +1,47 @@
+{
+  "name": "figma-fast",
+  "version": "1.0.1",
+  "description": "FigmaFast 最佳线路工具",
+  "main": "main.js",
+  "author": "Mr.xiaoan",
+  "publisherName": "Mr.xiaoan",
+  "license": "ISC",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64",
+    "dist:mac": "electron-builder --mac dmg --x64 --arm64"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "nslookup": "^1.1.1",
+    "sudo-prompt": "^9.2.1"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.mrxiaoan.figma-fast",
+    "productName": "FigmaFast",
+    "executableName": "FigmaFast",
+    "artifactName": "FigmaFast-Setup-${version}.${ext}",
+    "compression": "normal",
+    "electronLanguages": ["en-US", "zh-CN"],
+    "removePackageScripts": true,
+    "directories": { "output": "dist-fast" },
+    "files": ["**/*", "!dist*/**", "!dist/**"],
+    "extraMetadata": { "main": "main.js" },
+    "win": { "target": "nsis", "icon": "assets/figma-icon.png", "artifactName": "FigmaFast-Setup-${version}.${ext}" },
+    "mac": { "target": "dmg", "icon": "assets/figma-icon.png", "category": "public.app-category.utilities" },
+    "nsis": {
+      "allowElevation": true,
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FigmaFast",
+      "menuCategory": "FigmaFast",
+      "runAfterFinish": true
+    }
+  }
+}

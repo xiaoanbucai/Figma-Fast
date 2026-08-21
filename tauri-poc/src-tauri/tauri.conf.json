@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FigmaFast",
+  "version": "1.0.1",
+  "identifier": "com.mrxiaoan.figma-fast",
+  "plugins": {
+    "updater": {
+      "pubkey": "REPLACE_WITH_TAURI_SIGNING_PUBLIC_KEY",
+      "endpoints": ["https://github.com/xiaoanbucai/Figma-Faster/releases/latest/download/latest.json"]
+    }
+  },
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{ "title": "FigmaFast", "width": 1180, "height": 760, "minWidth": 960, "minHeight": 680, "resizable": true }],
+    "security": { "csp": null },
+    "trayIcon": { "iconPath": "icons/icon.ico", "tooltip": "FigmaFast" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "dmg"],
+    "icon": ["icons/icon.png", "icons/icon.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "embedBootstrapper" },
+      "nsis": { "installMode": "currentUser", "startMenuFolder": "FigmaFast" }
+    }
+  }
+}

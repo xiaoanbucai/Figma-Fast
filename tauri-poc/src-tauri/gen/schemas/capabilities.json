@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"FigmaFast desktop permissions","local":true,"windows":["main"],"permissions":["core:default","opener:default","process:default","updater:default"]}}

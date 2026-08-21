@@ -1,0 +1,13 @@
+dist
+**/dist/
+**/dist-*/
+**/node_modules/
+tauri-poc/src-tauri/target/
+electron-poc/.icon-ico/
+electron-poc/*.log
+.idea
+node_modules
+__debug__
+yarn-error.log
+.DS_Store
+tsconfig.tsbuildinfo

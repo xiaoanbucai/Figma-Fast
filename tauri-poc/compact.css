@@ -1,0 +1,267 @@
+/* Desktop-first viewport layout: telemetry scrolls inside the workbench. */
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  height: 100%;
+  overflow: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #3b4a57 transparent;
+}
+
+body::-webkit-scrollbar,
+.results::-webkit-scrollbar,
+.log-lines::-webkit-scrollbar,
+.hosts ol::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+body::-webkit-scrollbar-track,
+.results::-webkit-scrollbar-track,
+.log-lines::-webkit-scrollbar-track,
+.hosts ol::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body::-webkit-scrollbar-thumb,
+.results::-webkit-scrollbar-thumb,
+.log-lines::-webkit-scrollbar-thumb,
+.hosts ol::-webkit-scrollbar-thumb {
+  background: #3b4a57;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 8px;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 56px));
+  height: 100vh;
+  padding: 16px 0 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topbar {
+  flex: 0 0 52px;
+  padding-bottom: 14px;
+}
+
+.hero {
+  flex: 0 0 142px;
+  padding: 24px 0 22px;
+}
+
+.hero h1 {
+  font-size: 36px;
+}
+
+.subtitle {
+  margin-top: 11px;
+  font-size: 12px;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+}
+
+.hero-stats {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+.hero-stats b {
+  font-size: 21px;
+  margin: 3px 0;
+}
+
+.toolbar {
+  flex: 0 0 54px;
+  margin-bottom: 14px;
+  padding: 8px;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.grid {
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 14px;
+}
+
+.panel {
+  min-height: 0;
+}
+
+.routes {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.routes .panel-head {
+  flex: 0 0 70px;
+  padding: 16px 20px 12px;
+}
+
+.table-head {
+  flex: 0 0 30px;
+  padding: 0 20px;
+}
+
+.results {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.result-row {
+  min-height: 48px;
+  padding: 0 20px;
+}
+
+.empty {
+  padding: 35px 20px;
+}
+
+.actions {
+  flex: 0 0 59px;
+  padding: 10px 20px;
+}
+
+.side {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.hosts,
+.logs {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.hosts .panel-head,
+.logs .panel-head {
+  padding: 16px 20px 12px;
+}
+
+.host-path {
+  margin: 0 20px 12px;
+}
+
+.host-state {
+  margin: 0 20px 7px;
+}
+
+.hosts ol {
+  max-height: 130px;
+  padding: 0 20px 14px 38px;
+  margin: 0;
+  overflow-y: auto;
+}
+
+.logs {
+  display: flex;
+  flex-direction: column;
+}
+
+.log-lines {
+  height: auto;
+  flex: 1;
+  margin: 0 20px 8px;
+  overflow-y: auto;
+}
+
+.logs .text-button {
+  margin: 0 20px 12px;
+}
+
+.icon-button {
+  font-size: 16px;
+}
+
+.update-button {
+  margin-left: 12px;
+  padding: 6px 9px;
+  color: var(--muted);
+  background: #ffffff08;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 10px 'DM Mono', monospace;
+  cursor: pointer;
+}
+
+.update-button:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--green);
+}
+
+.update-button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.action-status {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.action-status.error {
+  color: var(--orange);
+}
+
+.primary.busy,
+.text-button.busy {
+  cursor: wait;
+}
+
+.primary.busy::before,
+.text-button.busy::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  vertical-align: -1px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: host-action-spin .7s linear infinite;
+}
+
+@keyframes host-action-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  html,
+  body {
+    overflow: auto;
+  }
+
+  .shell {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .grid {
+    flex: none;
+  }
+}
