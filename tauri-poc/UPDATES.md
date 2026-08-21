@@ -10,7 +10,7 @@ Tauri 使用 `tauri-plugin-updater`，更新源为 GitHub Releases。应用启�
 https://github.com/xiaoanbucai/Figma-Faster/releases/latest/download/latest.json
 ```
 
-2. 生成 Tauri 更新签名密钥。不要把私钥提交到仓库：
+2. 生成 Tauri 更新签名密钥。不要把私钥提交到仓库。当前项目已经生成并配置公钥；如果重新生成密钥，需要同步替换 `tauri.conf.json` 中的 `plugins.updater.pubkey`：
 
 ```powershell
 npx tauri signer generate --write-keys "$env:USERPROFILE\.tauri\figmafast.key"

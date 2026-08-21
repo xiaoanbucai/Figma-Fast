@@ -5,7 +5,7 @@
   "identifier": "com.mrxiaoan.figma-fast",
   "plugins": {
     "updater": {
-      "pubkey": "REPLACE_WITH_TAURI_SIGNING_PUBLIC_KEY",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDRCM0NENzkzQzNDMDZFQgpSV1RyQmp3OGVjMnpCRGlwanhJdnhNWDhCQ2xxZ1B5OTU5ZEI5MGRvTk5lTFozdENjZzlIc3ZiWAo=",
       "endpoints": ["https://github.com/xiaoanbucai/Figma-Faster/releases/latest/download/latest.json"]
     }
   },
