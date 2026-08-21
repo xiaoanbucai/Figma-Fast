@@ -17,8 +17,7 @@
   },
   "app": {
     "windows": [{ "title": "FigmaFast", "width": 1180, "height": 760, "minWidth": 960, "minHeight": 680, "resizable": true }],
-    "security": { "csp": null },
-    "trayIcon": { "iconPath": "icons/icon.ico", "tooltip": "FigmaFast" }
+    "security": { "csp": null }
   },
   "bundle": {
     "active": true,
