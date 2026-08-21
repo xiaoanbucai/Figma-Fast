@@ -29,14 +29,9 @@ TAURI_SIGNING_PRIVATE_KEY_PASSWORD
 
 ## 发布版本
 
-推送版本 tag：
+向 `release` 分支推送代码后，`.github/workflows/version-and-tag.yml` 会自动递增 patch 版本号，同步两个应用版本、Tauri 配置和 Cargo 锁定文件，提交版本变更并推送 `vX.Y.Z` tag。
 
-```powershell
-git tag v1.0.2
-git push origin v1.0.2
-```
-
-`.github/workflows/release.yml` 会在 Windows/macOS 上构建 Tauri 和 Electron 包，并创建 Draft GitHub Release。确认四个安装包和 `latest.json` 已上传后，将 Draft 发布，客户端即可发现更新。
+`.github/workflows/release.yml` 会在 Windows/macOS 上构建 Tauri 和 Electron 包，并将四个安装包和 `latest.json` 自动上传到对应的正式 GitHub Release。版本发布不再需要手动打 tag 或手动发布 Draft。
 
 ## 注意
 

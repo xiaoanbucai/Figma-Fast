@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   electron-windows:
+    if: github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message, '[skip ci]')
     runs-on: windows-latest
     defaults:
       run:
@@ -30,6 +31,7 @@ jobs:
           if-no-files-found: error
 
   electron-macos:
+    if: github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message, '[skip ci]')
     runs-on: macos-latest
     defaults:
       run:
@@ -50,6 +52,7 @@ jobs:
           if-no-files-found: error
 
   tauri-windows:
+    if: github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message, '[skip ci]')
     runs-on: windows-latest
     defaults:
       run:
@@ -72,6 +75,7 @@ jobs:
           if-no-files-found: error
 
   tauri-macos:
+    if: github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message, '[skip ci]')
     runs-on: macos-latest
     defaults:
       run:

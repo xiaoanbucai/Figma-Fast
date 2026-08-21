@@ -3,6 +3,7 @@ name: FigmaFast release
 on:
   push:
     tags: ["v*.*.*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -42,7 +43,7 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: FigmaFast ${{ github.ref_name }}
           releaseBody: 自动构建的 FigmaFast 安装包。
-          releaseDraft: true
+          releaseDraft: false
           prerelease: false
           includeUpdaterJson: true
           args: --bundles ${{ matrix.bundle }}
@@ -74,7 +75,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          draft: true
+          draft: false
           files: ${{ matrix.artifact }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
