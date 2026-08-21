@@ -44,6 +44,7 @@ jobs:
           releaseBody: 自动构建的 FigmaFast 安装包。
           releaseDraft: true
           prerelease: false
+          includeUpdaterJson: true
           args: --bundles ${{ matrix.bundle }}
 
   electron:
