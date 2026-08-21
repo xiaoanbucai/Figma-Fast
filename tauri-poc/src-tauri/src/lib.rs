@@ -108,7 +108,12 @@ async fn start_race(app: AppHandle, state: State<'_, AppState>, mode: String, co
 fn cancel_race(state: State<'_, AppState>) { state.cancel.store(true, Ordering::SeqCst); }
 
 pub fn run() {
-    tauri::Builder::default().manage(AppState { cancel: Arc::new(AtomicBool::new(false)) }).plugin(tauri_plugin_opener::init()).plugin(tauri_plugin_process::init()).plugin(tauri_plugin_updater::Builder::new().build()).setup(|app| {
+    tauri::Builder::default().manage(AppState { cancel: Arc::new(AtomicBool::new(false)) }).plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
+        if let Some(window) = app.get_webview_window("main") {
+            let _ = window.show();
+            let _ = window.set_focus();
+        }
+    })).plugin(tauri_plugin_opener::init()).plugin(tauri_plugin_process::init()).plugin(tauri_plugin_updater::Builder::new().build()).setup(|app| {
         let show = MenuItem::with_id(app, "show", "打开 FigmaFast", true, None::<&str>)?; let quit = MenuItem::with_id(app, "quit", "退出", true, None::<&str>)?; let menu = Menu::with_items(app, &[&show, &quit])?;
         TrayIconBuilder::new().menu(&menu).tooltip("FigmaFast").on_menu_event(|app, event| match event.id.as_ref() { "show" => { if let Some(window) = app.get_webview_window("main") { let _ = window.show(); let _ = window.set_focus(); } }, "quit" => app.exit(0), _ => {} }).build(app)?; Ok(())
     }).invoke_handler(tauri::generate_handler![hosts_info, hosts_block, recent_logs, apply_hosts, reset_hosts, start_race, cancel_race]).run(tauri::generate_context!()).expect("error while running FigmaFast");

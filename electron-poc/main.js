@@ -1,6 +1,5 @@
 const path = require("path")
 const { app, BrowserWindow, ipcMain, shell, clipboard, Tray, Menu } = require("electron")
-app.setAppUserModelId("com.mrxiaoan.figma-fast")
 process.env.NODE_PATH = path.join(__dirname, "node_modules")
 require("module").Module._initPaths()
 global.spinner = { start() {}, info() {}, succeed() {} }
@@ -11,6 +10,9 @@ const host2ips = require(path.join(appLib, "host2ips"))
 const raceIps = require(path.join(appLib, "raceIps"))
 const { readHosts, applyHosts, resetHosts, blockFor } = require("./lib/hostsManager")
 const { logPath, log, readRecent } = require("./lib/logger")
+const APP_ID = "com.mrxiaoan.figma-fast"
+const APP_ICON = path.join(__dirname, "assets/figma-icon.png")
+app.setAppUserModelId(APP_ID)
 
 const HOSTS = [
     { hostname: "s3-alpha-sig.figma.com", testUrl: "https://s3-alpha.figma.com/profile/9b3f693e-0677-4743-89ff-822b9f6b72be" },
@@ -26,11 +28,22 @@ let activeRun
 let tray
 let quitting = false
 
+if (!app.requestSingleInstanceLock()) {
+    app.quit()
+} else {
+    app.on("second-instance", () => {
+        if (!mainWindow) return
+        if (mainWindow.isMinimized()) mainWindow.restore()
+        mainWindow.show()
+        mainWindow.focus()
+    })
+}
+
 function send(channel, payload) { mainWindow?.webContents.send(channel, payload) }
 function createWindow() {
-    mainWindow = new BrowserWindow({ width: 1280, height: 800, minWidth: 960, minHeight: 680, backgroundColor: "#10151c", webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false } })
+    mainWindow = new BrowserWindow({ width: 1280, height: 800, minWidth: 960, minHeight: 680, backgroundColor: "#10151c", icon: APP_ICON, webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false } })
     mainWindow.loadFile(path.join(__dirname, "renderer/index.html"))
-    tray = new Tray(path.join(__dirname, "assets/figma-icon.png"))
+    tray = new Tray(APP_ICON)
     tray.setToolTip("FigmaFast")
     tray.setContextMenu(Menu.buildFromTemplate([
         { label: "打开 FigmaFast", click: () => { mainWindow.show(); mainWindow.focus() } },
@@ -80,7 +93,6 @@ ipcMain.handle("race:start", async (_, options = {}) => {
 ipcMain.handle("race:cancel", () => { activeRun?.abort(); return true })
 
 app.whenReady().then(() => {
-    if (process.platform === "win32") app.setAppUserModelId("com.mrxiaoan.figma-net-ok")
     log("应用启动")
     createWindow()
     app.on("activate", () => { if (!BrowserWindow.getAllWindows().length) createWindow() })
